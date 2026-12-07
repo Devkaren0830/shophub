@@ -1,0 +1,224 @@
+/* =====================================================
+   ADMIN HEADER — Premium Glassmorphism Design
+   ===================================================== */
+
+.admin-header {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: var(--on-primary);
+  padding: 0;
+  box-shadow: 0 4px 24px rgba(var(--color-primary-rgb), 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.admin-header .header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 28px;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.admin-header .logo-section {
+  display: flex;
+  align-items: center;
+}
+
+.admin-header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  text-decoration: none;
+}
+
+.admin-header .logo:hover {
+  opacity: 0.85;
+}
+
+.admin-header .logo-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.admin-header .logo-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+
+/* Actions */
+.admin-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme Toggle */
+.admin-header .theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+
+.admin-header .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.08);
+}
+
+/* User Info pill */
+.admin-header .user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.admin-header .user-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.admin-header .user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.admin-header .user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.admin-header .user-role {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.2;
+}
+
+/* Logout Button */
+.admin-header .logout-button {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.admin-header .logout-button:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  .admin-header .header-content {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-header .header-content {
+    padding: 0 16px;
+    height: 62px;
+  }
+
+  .admin-header .logo-text {
+    font-size: 1.15rem;
+  }
+
+  .admin-header .header-actions {
+    gap: 8px;
+  }
+
+  .admin-header .user-info {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .admin-header .user-role {
+    display: none;
+  }
+
+  .admin-header .logout-button {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-header .header-content {
+    height: 58px;
+    padding: 0 12px;
+  }
+
+  .admin-header .logo-text {
+    font-size: 1rem;
+  }
+
+  .admin-header .user-name {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-header .logo-text {
+    display: none;
+  }
+
+  .admin-header .user-info {
+    padding: 6px 8px;
+  }
+
+  .admin-header .user-name {
+    display: none;
+  }
+
+  .admin-header .logout-button {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-header .user-info {
+    display: none;
+  }
+
+  .admin-header .logout-button {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+}

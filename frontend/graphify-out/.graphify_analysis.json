@@ -1,0 +1,312 @@
+{
+  "communities": {
+    "0": [
+      "ref_framer_motion",
+      "ref_react",
+      "ref_react_router_dom",
+      "src_app",
+      "src_app_animatedroutes",
+      "src_app_app",
+      "src_common_api_auth_login",
+      "src_common_api_auth_register",
+      "src_common_api_auth_validatetoken",
+      "src_components_clientchatwidget",
+      "src_components_clientchatwidget_clientchatwidget",
+      "src_components_login",
+      "src_components_login_login",
+      "src_components_pagetransition",
+      "src_components_pagetransition_pagetransition",
+      "src_components_protectedroute",
+      "src_components_protectedroute_protectedroute",
+      "src_components_register",
+      "src_components_register_initialform",
+      "src_components_register_register",
+      "src_components_successalert",
+      "src_components_successalert_successalert",
+      "src_components_verifyaccount",
+      "src_components_verifyaccount_verifyaccount",
+      "src_context_authcontext",
+      "src_context_authcontext_authcontext",
+      "src_context_authcontext_authprovider",
+      "src_context_authcontext_useauth",
+      "src_context_themecontext_themeprovider",
+      "src_main",
+      "src_pages_notfound",
+      "src_pages_notfound_notfound",
+      "src_pages_verifyemail",
+      "src_pages_verifyemail_verifyemail",
+      "src_style",
+      "src_styles_login",
+      "src_styles_notfound",
+      "src_styles_successalert",
+      "src_styles_verifyaccount"
+    ],
+    "1": [
+      "package",
+      "package_dependencies",
+      "package_dependencies_axios",
+      "package_dependencies_framer_motion",
+      "package_dependencies_leaflet",
+      "package_dependencies_lucide_react",
+      "package_dependencies_nprogress",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "package_dependencies_react_is",
+      "package_dependencies_react_leaflet",
+      "package_dependencies_react_router_dom",
+      "package_dependencies_recharts",
+      "package_dependencies_socket_io_client",
+      "package_devdependencies",
+      "package_devdependencies_vite",
+      "package_devdependencies_vitejs_plugin_react",
+      "package_name",
+      "package_private",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_scripts_preview",
+      "package_type",
+      "package_version",
+      "ref_axios",
+      "ref_leaflet",
+      "ref_nprogress",
+      "ref_react_dom",
+      "ref_react_is",
+      "ref_react_leaflet",
+      "ref_recharts",
+      "ref_socket_io_client",
+      "ref_vite",
+      "ref_vitejs_plugin_react",
+      "vite_config"
+    ],
+    "2": [
+      "src_common_api_auth",
+      "src_common_api_auth_addproduct",
+      "src_common_api_auth_deleteproduct",
+      "src_common_api_auth_getproductbyid",
+      "src_common_api_auth_getproducts",
+      "src_common_api_auth_updateproduct",
+      "src_common_api_auth_verifycode",
+      "src_common_api_axios",
+      "src_common_api_axios_instance",
+      "src_common_api_cart",
+      "src_common_api_cart_addtocart",
+      "src_common_api_cart_clearcart",
+      "src_common_api_cart_getcart",
+      "src_common_api_cart_removefromcart",
+      "src_common_api_cart_updatequantity",
+      "src_components_header_header",
+      "src_components_header_header_handleclickoutside",
+      "src_components_productcard",
+      "src_components_productcard_cardcontent",
+      "src_components_productcard_productcard",
+      "src_components_store",
+      "src_components_store_store",
+      "src_components_successalert_productinfoalert",
+      "src_styles_productcard",
+      "src_styles_store"
+    ],
+    "3": [
+      "src_common_api_orders",
+      "src_common_api_orders_createcheckoutsession",
+      "src_common_api_orders_createorder",
+      "src_common_api_orders_fetchsellerconversations",
+      "src_common_api_orders_fetchsellerprofile",
+      "src_common_api_orders_getmyorders",
+      "src_common_api_orders_getorderbyid",
+      "src_common_api_orders_sendmessagetoseller",
+      "src_common_api_orders_updateorderstatus",
+      "src_common_imageplaceholder",
+      "src_common_imageplaceholder_handleimageerror",
+      "src_common_imageplaceholder_product_placeholder",
+      "src_components_cart",
+      "src_components_cart_cart",
+      "src_components_messenger",
+      "src_components_messenger_messenger",
+      "src_components_myorders",
+      "src_components_myorders_myorders",
+      "src_styles_cart",
+      "src_styles_messenger",
+      "src_styles_myorders"
+    ],
+    "4": [
+      "src_common_formatcurrency",
+      "src_common_formatcurrency_copformatter",
+      "src_common_formatcurrency_formatcop",
+      "src_components_adminchat",
+      "src_components_adminchat_adminchat",
+      "src_components_admindashboard",
+      "src_components_admindashboard_admindashboard",
+      "src_components_adminorders",
+      "src_components_adminorders_adminorders",
+      "src_components_sellerdashboard",
+      "src_components_sellerdashboard_cardvariants",
+      "src_components_sellerdashboard_containervariants",
+      "src_components_sellerdashboard_customtooltip",
+      "src_components_sellerdashboard_getcurrentmonthstring",
+      "src_components_sellerdashboard_gettodaystring",
+      "src_components_sellerdashboard_sellerdashboard",
+      "src_styles_admin",
+      "src_styles_admin_orders",
+      "src_styles_chat",
+      "src_styles_sellerdashboard"
+    ],
+    "5": [
+      "ref_lucide_react",
+      "src_components_header",
+      "src_components_headeradmin",
+      "src_components_headeradmin_headeradmin",
+      "src_context_themecontext",
+      "src_context_themecontext_themecontext",
+      "src_context_themecontext_usetheme",
+      "src_styles_header",
+      "src_styles_headeradmin"
+    ],
+    "6": [
+      "ptr",
+      "ptr_author",
+      "ptr_dependencies",
+      "ptr_description",
+      "ptr_license",
+      "ptr_main",
+      "ptr_name",
+      "ptr_version"
+    ],
+    "7": [
+      "src_data_messengerdata",
+      "src_data_messengerdata_currentuser",
+      "src_data_messengerdata_messagesdata"
+    ],
+    "8": [
+      "src_index"
+    ],
+    "9": [
+      "src_pages_registerandlogin"
+    ]
+  },
+  "cohesion": {
+    "0": 0.13630229419703105,
+    "1": 0.07301587301587302,
+    "2": 0.15666666666666668,
+    "3": 0.19523809523809524,
+    "4": 0.19473684210526315,
+    "5": 0.3333333333333333,
+    "6": 0.25,
+    "7": 0.6666666666666666,
+    "8": 1.0,
+    "9": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_context_authcontext_useauth",
+      "label": "useAuth()",
+      "degree": 25
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "degree": 22
+    },
+    {
+      "id": "src_common_formatcurrency_formatcop",
+      "label": "formatCOP()",
+      "degree": 14
+    },
+    {
+      "id": "src_components_store_store",
+      "label": "Store()",
+      "degree": 13
+    },
+    {
+      "id": "src_components_myorders_myorders",
+      "label": "MyOrders()",
+      "degree": 12
+    },
+    {
+      "id": "ref_react_router_dom",
+      "label": "react-router-dom",
+      "degree": 11
+    },
+    {
+      "id": "src_app_animatedroutes",
+      "label": "AnimatedRoutes()",
+      "degree": 11
+    },
+    {
+      "id": "src_components_admindashboard_admindashboard",
+      "label": "AdminDashboard()",
+      "degree": 9
+    },
+    {
+      "id": "src_components_sellerdashboard_sellerdashboard",
+      "label": "SellerDashboard()",
+      "degree": 8
+    },
+    {
+      "id": "src_app_app",
+      "label": "App()",
+      "degree": 7
+    }
+  ],
+  "surprises": [
+    {
+      "source": "AnimatedRoutes()",
+      "target": "AdminDashboard()",
+      "source_files": [
+        "src/App.jsx",
+        "src/components/AdminDashboard.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "AnimatedRoutes()",
+      "target": "MyOrders()",
+      "source_files": [
+        "src/App.jsx",
+        "src/components/MyOrders.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "AnimatedRoutes()",
+      "target": "Store()",
+      "source_files": [
+        "src/App.jsx",
+        "src/components/Store.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "App()",
+      "target": "Messenger()",
+      "source_files": [
+        "src/App.jsx",
+        "src/components/Messenger.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "VerifyAccount()",
+      "target": "verifyCode()",
+      "source_files": [
+        "src/components/VerifyAccount.jsx",
+        "src/common/api/auth.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

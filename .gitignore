@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+*.log
+graphify-out/cache/
+Backend_Tienda_Recuperado/
+Tienda/check*.js
+Tienda/test-*.js
+Tienda/server_output.log
+frontend/ptr.json
+.claude/
+Tienda/uploads/
+frontend/graphify-out/cache/

@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Paletas ShopHub</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#eceae6;padding:28px;color:#222}
+h1{font:700 26px Georgia,serif;margin-bottom:4px}p.sub{color:#666;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.opt{border-radius:18px;overflow:hidden;background:var(--bg);color:var(--tx);box-shadow:0 8px 24px rgba(0,0,0,.14);border:1px solid var(--bd)}
+.tag{padding:10px 16px;font:700 13px Inter;background:#111;color:#fff;display:flex;justify-content:space-between}
+.sw{display:flex;height:26px}.sw i{flex:1}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--nav);color:var(--navtx)}
+.logo{font:800 18px Georgia,serif}.logo b{color:var(--ac)}
+.hero{margin:12px;padding:18px;border-radius:14px;background:var(--hero);color:var(--herotx)}
+.hero small{opacity:.8;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.hero h2{font:700 20px/1.15 Georgia,serif;margin:6px 0 10px}
+.btn{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--ac);color:var(--actx);font:700 12px Inter}
+.row{display:flex;gap:10px;padding:0 12px}
+.card{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px}
+.img{height:70px;border-radius:8px;background:var(--img);margin-bottom:6px;position:relative}
+.sale{position:absolute;top:6px;left:6px;background:var(--sale);color:#fff;font:700 9px Inter;padding:2px 6px;border-radius:99px}
+.card .sale{color:#fff;font-weight:700}.opt:last-child .card .sale{color:#111}
+.card b{font-size:12px;display:block}.card>span{font-size:12px;color:var(--ac);font-weight:700}.card s{font-size:10px;color:var(--mut);margin-left:4px}
+.trk{margin:12px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.trk strong{font-size:12px}.trk em{display:block;font-style:normal;font-size:10px;color:var(--mut);margin:2px 0 10px}
+.st{display:flex;justify-content:space-between;position:relative}.st:before{content:"";position:absolute;top:10px;left:10%;right:10%;height:3px;background:var(--bd)}
+.st div{position:relative;text-align:center;font-size:9px;color:var(--mut);width:25%}.st div i{display:block;margin:0 auto 4px;width:22px;height:22px;border-radius:50%;background:var(--bd);color:#fff;font-style:normal;font:700 11px/22px Inter}
+.st div.on i{background:var(--ok)}.st div.on{color:var(--tx);font-weight:600}.st div.cur i{background:var(--ac);box-shadow:0 0 0 4px var(--ring)}
+.chat{display:flex;flex-direction:column;gap:6px;margin:0 12px 12px;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--bd)}
+.m{font-size:10px;padding:6px 9px;border-radius:10px;max-width:75%}.me{align-self:flex-end;background:var(--ac);color:var(--actx)}.ot{background:var(--bd);color:var(--tx)}
+</style></head><body>
+<h1>Paletas para ShopHub</h1><p class="sub">Mismo diseño (portada, producto, seguimiento y chat) en 6 paletas típicas de tiendas en línea.</p>
+<div class="grid" id="g"></div>
+<script>
+const P=[
+{n:"1 · Moda urbana (blanco y negro + rojo)",bg:"#fff",tx:"#111",bd:"#e5e5e5",nav:"#111",navtx:"#fff",ac:"#e11d2e",actx:"#fff",hero:"#111",herotx:"#fff",card:"#fff",img:"linear-gradient(135deg,#f1f1f1,#d9d9d9)",sale:"#e11d2e",mut:"#777",ok:"#111",ring:"#f8c9ce",c:["#111","#fff","#e11d2e","#e5e5e5","#777"]},
+{n:"2 · Mercado cálido (naranja + azul marino)",bg:"#f6f7f9",tx:"#16213a",bd:"#e0e4eb",nav:"#16213a",navtx:"#fff",ac:"#ff7a00",actx:"#fff",hero:"linear-gradient(120deg,#16213a,#27406f)",herotx:"#fff",card:"#fff",img:"linear-gradient(135deg,#e8edf6,#cfd9ec)",sale:"#ff7a00",mut:"#6b768c",ok:"#16a34a",ring:"#ffd9b3",c:["#16213a","#27406f","#ff7a00","#f6f7f9","#16a34a"]},
+{n:"3 · Soleado (amarillo + azul)",bg:"#f5f5f5",tx:"#222",bd:"#e4e4e4",nav:"#ffe600",navtx:"#222",ac:"#2d3277",actx:"#fff",hero:"linear-gradient(120deg,#ffe600,#ffd000)",herotx:"#222",card:"#fff",img:"linear-gradient(135deg,#fffbd1,#fff08a)",sale:"#00a650",mut:"#777",ok:"#00a650",ring:"#c9cbf0",c:["#ffe600","#2d3277","#00a650","#f5f5f5","#222"]},
+{n:"4 · Boutique rosa (rosa + vino)",bg:"#fff7f9",tx:"#3a1020",bd:"#f2d9e0",nav:"#fff",navtx:"#3a1020",ac:"#e0457b",actx:"#fff",hero:"linear-gradient(120deg,#ffd1e0,#ffb3cc)",herotx:"#5b1230",card:"#fff",img:"linear-gradient(135deg,#ffe4ee,#ffc9dc)",sale:"#8b1538",mut:"#9a6b7a",ok:"#8b1538",ring:"#ffc9dc",c:["#e0457b","#ffb3cc","#8b1538","#fff7f9","#3a1020"]},
+{n:"5 · Verde fresco (verde + crema)",bg:"#f7f5ee",tx:"#14301f",bd:"#e2e0d3",nav:"#14532d",navtx:"#fff",ac:"#16a34a",actx:"#fff",hero:"linear-gradient(120deg,#14532d,#1f7a45)",herotx:"#fff",card:"#fffdf6",img:"linear-gradient(135deg,#e6f2da,#cfe6bb)",sale:"#d97706",mut:"#6b7a6e",ok:"#16a34a",ring:"#bfe7cb",c:["#14532d","#16a34a","#d97706","#f7f5ee","#14301f"]},
+{n:"6 · Noche premium (negro + dorado)",bg:"#0f0f12",tx:"#f3efe6",bd:"#2a2a30",nav:"#0a0a0c",navtx:"#f3efe6",ac:"#d4a73a",actx:"#111",hero:"linear-gradient(120deg,#1c1c22,#2b2410)",herotx:"#f3efe6",card:"#17171b",img:"linear-gradient(135deg,#26262d,#1b1b20)",sale:"#d4a73a",mut:"#8b8a85",ok:"#d4a73a",ring:"#4a3d16",c:["#0a0a0c","#17171b","#d4a73a","#f3efe6","#8b8a85"]}];
+g.innerHTML=P.map(p=>`<div class="opt" style="--bg:${p.bg};--tx:${p.tx};--bd:${p.bd};--nav:${p.nav};--navtx:${p.navtx};--ac:${p.ac};--actx:${p.actx};--hero:${p.hero};--herotx:${p.herotx};--card:${p.card};--img:${p.img};--sale:${p.sale};--mut:${p.mut};--ok:${p.ok};--ring:${p.ring}">
+<div class="tag"><span>${p.n}</span></div><div class="sw">${p.c.map(c=>`<i style="background:${c}"></i>`).join("")}</div>
+<div class="nav"><span class="logo">Shop<b>Hub</b></span><span style="font-size:11px">Inicio · Ofertas · 🛍️</span></div>
+<div class="hero"><small>Nueva temporada</small><h2>Todo lo que quieres,<br>en un solo lugar</h2><span class="btn">Comprar ahora</span></div>
+<div class="row"><div class="card"><div class="img"><span class="sale">-30%</span></div><b>Audífonos BT</b><span>$ 89.900</span><s>$ 129.900</s></div>
+<div class="card"><div class="img"></div><b>Cargador 65W</b><span>$ 59.900</span></div>
+<div class="card"><div class="img"><span class="sale">NUEVO</span></div><b>Smartwatch</b><span>$ 149.900</span></div></div>
+<div class="trk"><strong>Tu pedido va en camino</strong><em>📍 Ahora está en: Bodega Medellín</em>
+<div class="st"><div class="on"><i>✓</i>Pedido</div><div class="on"><i>✓</i>Pago</div><div class="cur"><i>3</i>En camino</div><div><i>4</i>Entregado</div></div></div>
+<div class="chat"><div class="m ot">Hola, tu pedido salió hoy 🚚</div><div class="m me">¡Gracias! ¿Llega mañana?</div></div>
+</div>`).join("")
+</script></body></html>

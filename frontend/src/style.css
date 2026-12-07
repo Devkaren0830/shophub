@@ -1,0 +1,231 @@
+/* ShopHub — identidad visual "Noche Premium": negro y dorado */
+:root {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Marca */
+  --color-primary-dark: #6f520c;
+  --color-primary: #9a7416;
+  --color-primary-rgb: 154, 116, 22;
+  --color-primary-light: #f1e3b5;
+  --color-accent: #b8892a;
+  --color-accent-dark: #8f6a12;
+
+  /* Fondos */
+  --on-primary: #ffffff;
+  --bg-primary: #faf8f2;
+  --bg-secondary: #f2eee3;
+  --bg-tertiary: #e6e0d0;
+  --bg-gradient-start: #faf8f2;
+  --bg-gradient-end: #f2eee3;
+
+  /* Texto */
+  --text-primary: #17171b;
+  --text-secondary: #55524a;
+  --text-tertiary: #928d80;
+  --text-inverse: #ffffff;
+
+  /* Componentes */
+  --component-bg: #fffdf8;
+  --component-border: #e5dfcf;
+  --component-shadow: rgba(60, 40, 20, 0.07);
+  --component-shadow-lg: rgba(60, 40, 20, 0.14);
+
+  /* Estado */
+  --color-success: #2f7d4f;
+  --color-success-light: #dcefe2;
+  --color-error: #c0392b;
+  --color-error-light: #f8e1de;
+  --color-warning: #c98a12;
+  --color-warning-light: #f9ecca;
+
+  --nprogress-primary: #9a7416;
+  --nprogress-accent: #b8892a;
+
+  --store-navbar-bg: rgba(250, 248, 242, 0.88);
+  --store-navbar-border: rgba(60, 40, 20, 0.1);
+  --store-navbar-shadow: rgba(60, 40, 20, 0.08);
+
+  /* Forma */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+
+[data-theme="dark"],
+.dark {
+  --color-primary-dark: #e8c66a;
+  --color-primary: #d4a73a;
+  --color-primary-rgb: 212, 167, 58;
+  --color-primary-light: #f0dc9b;
+  --color-accent: #b8862b;
+  --color-accent-dark: #e8c66a;
+
+  --on-primary: #111111;
+  --bg-primary: #0f0f12;
+  --bg-secondary: #17171b;
+  --bg-tertiary: #212127;
+  --bg-gradient-start: #0f0f12;
+  --bg-gradient-end: #17171b;
+
+  --text-primary: #f3efe6;
+  --text-secondary: #cfc9bb;
+  --text-tertiary: #8b8a85;
+  --text-inverse: #111111;
+
+  --component-bg: #17171b;
+  --component-border: #2a2a30;
+  --component-shadow: rgba(0, 0, 0, 0.35);
+  --component-shadow-lg: rgba(0, 0, 0, 0.55);
+
+  --color-success: #4cb27a;
+  --color-success-light: #163626;
+  --color-error: #ef7d70;
+  --color-error-light: #3d1d19;
+  --color-warning: #e3a93a;
+  --color-warning-light: #3d2d0c;
+
+  --nprogress-primary: #d4a73a;
+  --nprogress-accent: #b8862b;
+
+  --store-navbar-bg: rgba(10, 10, 12, 0.88);
+  --store-navbar-border: rgba(255, 240, 225, 0.1);
+  --store-navbar-shadow: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* NProgress Custom Styles */
+#nprogress .bar {
+  background: linear-gradient(
+    to right,
+    var(--nprogress-primary),
+    var(--nprogress-accent)
+  ) !important;
+  height: 4px !important;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+#nprogress .spinner-icon {
+  border-top-color: var(--nprogress-primary) !important;
+  border-left-color: var(--nprogress-primary) !important;
+}
+
+/* Estilos de Carga Premium */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 100%
+  );
+  color: var(--text-inverse);
+  gap: 20px;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error Banner */
+.error-banner {
+  background: var(--color-error-light);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Optimizaciones para móvil */
+@media (max-width: 768px) {
+  html,
+  body,
+  #root {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  html,
+  body,
+  #root {
+    font-size: 14px;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
