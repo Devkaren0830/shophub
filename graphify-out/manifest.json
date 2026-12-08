@@ -1,50 +1,8 @@
 {
-  ".claude/launch.json": {
-    "mtime": 1796514742.4635143,
-    "seen": 1796585614.0443976,
-    "ast_hash": "9ecdfe749628d0317ef3d34608b9b143",
-    "semantic_hash": ""
-  },
   "Tienda/.vscode/launch.json": {
     "mtime": 1781188839.3467577,
     "seen": 1796585614.0444705,
     "ast_hash": "d574f6ec3e89826e491d7524f9a2fea7",
-    "semantic_hash": ""
-  },
-  "Tienda/check-mongo-roles.js": {
-    "mtime": 1781115033.209388,
-    "seen": 1796585614.0444736,
-    "ast_hash": "b6b1b91eb245362e675b2ebf6490fd6f",
-    "semantic_hash": ""
-  },
-  "Tienda/check-mongo.js": {
-    "mtime": 1781115032.815395,
-    "seen": 1796585614.0444765,
-    "ast_hash": "47c8dd5f32c3c62cae94e3e931e8cbbc",
-    "semantic_hash": ""
-  },
-  "Tienda/check-orders-dates.js": {
-    "mtime": 1780070732.9286819,
-    "seen": 1796585614.044479,
-    "ast_hash": "cb1de5539208ec3ed6b926701db3a8ba",
-    "semantic_hash": ""
-  },
-  "Tienda/check-orders.js": {
-    "mtime": 1779744156.0552752,
-    "seen": 1796585614.0444818,
-    "ast_hash": "5ac6905a6792849e6f4ea475a737f393",
-    "semantic_hash": ""
-  },
-  "Tienda/check-schema.js": {
-    "mtime": 1779891775.284198,
-    "seen": 1796585614.0444844,
-    "ast_hash": "693388dc8963eda0200a344c745b51f9",
-    "semantic_hash": ""
-  },
-  "Tienda/check.js": {
-    "mtime": 1779744203.2634482,
-    "seen": 1796585614.0444872,
-    "ast_hash": "290b26e529b8d6aab608af209ac20325",
     "semantic_hash": ""
   },
   "Tienda/package.json": {
@@ -72,9 +30,9 @@
     "semantic_hash": ""
   },
   "Tienda/src/config/db_conection.js": {
-    "mtime": 1778536729.9543316,
-    "seen": 1796585614.0445,
-    "ast_hash": "1da0cee5b228ef9b77e8a2280322a4c4",
+    "mtime": 1796754549.6772401,
+    "seen": 1796756079.1469538,
+    "ast_hash": "6138a91ccebf61faaa2ba13ad51030ba",
     "semantic_hash": ""
   },
   "Tienda/src/config/db_m.js": {
@@ -108,9 +66,9 @@
     "semantic_hash": ""
   },
   "Tienda/src/controller/payment.js": {
-    "mtime": 1796672995.0193505,
-    "seen": 1796673024.061625,
-    "ast_hash": "4b877317dc63f4873a5d87e9a68afe3f",
+    "mtime": 1796756062.161761,
+    "seen": 1796756079.1469755,
+    "ast_hash": "68079dc4f1c4dec07f55127b55f796c7",
     "semantic_hash": ""
   },
   "Tienda/src/controller/product.js": {
@@ -192,9 +150,9 @@
     "semantic_hash": ""
   },
   "Tienda/src/server.js": {
-    "mtime": 1796589790.960988,
-    "seen": 1796589862.0873377,
-    "ast_hash": "35fa8d33493fa216363aa9065c55fbcf",
+    "mtime": 1796756054.5563796,
+    "seen": 1796756079.1470265,
+    "ast_hash": "61cccafea1f9253e597b1a65d88e4b2d",
     "semantic_hash": ""
   },
   "Tienda/src/utilities/files.js": {
@@ -221,18 +179,6 @@
     "ast_hash": "047b1cc1f8e217f22db6aeadc41d77f4",
     "semantic_hash": ""
   },
-  "Tienda/test-api.js": {
-    "mtime": 1779744390.9703853,
-    "seen": 1796585614.0445828,
-    "ast_hash": "a7ba3778bd5ca713eaa5749c269c6762",
-    "semantic_hash": ""
-  },
-  "Tienda/test-db.js": {
-    "mtime": 1778618691.5765119,
-    "seen": 1796585614.0445857,
-    "ast_hash": "744d6966f1b5ab4551b58de33060d08e",
-    "semantic_hash": ""
-  },
   "frontend/.vscode/launch.json": {
     "mtime": 1778708553.15052,
     "seen": 1796585614.0445883,
@@ -243,12 +189,6 @@
     "mtime": 1781872828.2970319,
     "seen": 1796585614.044591,
     "ast_hash": "b8125f4ce4240f1f7b6ef956b6e8fd9b",
-    "semantic_hash": ""
-  },
-  "frontend/ptr.json": {
-    "mtime": 1778416754.33068,
-    "seen": 1796585614.0445936,
-    "ast_hash": "5c1477d9b3e19bbe79e101d70e6d79aa",
     "semantic_hash": ""
   },
   "frontend/src/App.jsx": {
@@ -588,9 +528,9 @@
     "semantic_hash": ""
   },
   "frontend/src/common/api/config.js": {
-    "mtime": 1796672989.3552518,
-    "seen": 1796673024.0617552,
-    "ast_hash": "5e5e2262fe0e87538de984dd9770cdea",
+    "mtime": 1796756043.9071941,
+    "seen": 1796756079.1470635,
+    "ast_hash": "b6a2dd53da1c472e2c46ee25630129fb",
     "semantic_hash": ""
   },
   "README.md": {

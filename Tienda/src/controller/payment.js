@@ -59,13 +59,18 @@ class PaymentController {
         quantity: Number(item.quantity),
       }));
 
+      // Primer origen de CORS_ORIGIN = frontend público (producción); en desarrollo, el local
+      const frontendUrl =
+        (process.env.CORS_ORIGIN || "").split(",")[0].trim().replace(/\/$/, "") ||
+        "http://localhost:5173";
+
       // Crear la sesión de Stripe Checkout
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
         line_items: lineItems,
         mode: "payment",
-        success_url: `${process.env.CORS_ORIGIN || "http://localhost:5173"}/myorders?payment_status=success&orderId=${orderId}`,
-        cancel_url: `${process.env.CORS_ORIGIN || "http://localhost:5173"}/myorders?payment_status=cancelled&orderId=${orderId}`,
+        success_url: `${frontendUrl}/myorders?payment_status=success&orderId=${orderId}`,
+        cancel_url: `${frontendUrl}/myorders?payment_status=cancelled&orderId=${orderId}`,
         metadata: {
           order_id: orderId.toString(),
         },

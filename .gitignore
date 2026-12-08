@@ -11,3 +11,7 @@ frontend/ptr.json
 .claude/
 Tienda/uploads/
 frontend/graphify-out/cache/
+.env.*
+!.env.example
+!frontend/.env.development
+!frontend/.env.production

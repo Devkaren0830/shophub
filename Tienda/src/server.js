@@ -29,11 +29,19 @@ pool
 
 ("use strict");
 
+// Orígenes permitidos: CORS_ORIGIN (lista separada por comas) en producción;
+// en desarrollo se permite además el frontend local.
+const isProd = process.env.NODE_ENV === "production";
+const allowedOrigins = [
+  ...(process.env.CORS_ORIGIN || "").split(",").map((o) => o.trim().replace(/\/$/, "")).filter(Boolean),
+  ...(isProd ? [] : ["http://localhost:5173"]),
+];
+
 const app = express();
 const server = http.createServer(app);
 const io = new SocketIOServer(server, {
   cors: {
-    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   },
@@ -41,7 +49,7 @@ const io = new SocketIOServer(server, {
 const uploadsDir = path.join(__dirname, "...uploads");
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
