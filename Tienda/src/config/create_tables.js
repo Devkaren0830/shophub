@@ -12,11 +12,19 @@ export default async function setup() {
             product_id INT NOT NULL,
             url VARCHAR(255) NOT NULL,
         id_user VARCHAR(255) NOT NULL,
-            user_id VARCHAR(255) NOT NULL,
+            user_id VARCHAR(255) NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         `;
 
     await utils.createTable("ProductImages", schema);
+
+    try {
+      await utils.pool.execute(
+        "ALTER TABLE ProductImages MODIFY user_id VARCHAR(255) NULL",
+      );
+    } catch (err) {
+      // ya es opcional
+    }
 
     console.log("Iniciando creación de la tabla Products...");
 
@@ -26,12 +34,23 @@ export default async function setup() {
         price DECIMAL(10, 2) NOT NULL,
         stock INT NOT NULL,
         image VARCHAR(255),
+        category VARCHAR(100) DEFAULT 'General',
         id_user VARCHAR(255) NOT NULL,
         created_at TIMESTAMP DEFAULT 
         CURRENT_TIMESTAMP
     `;
 
     await utils.createTable("Products", schema2);
+
+    // Bases de datos creadas antes de existir la categoría
+    try {
+      await utils.pool.execute(
+        "ALTER TABLE Products ADD COLUMN category VARCHAR(100) DEFAULT 'General'",
+      );
+      console.log("Columna category añadida a Products.");
+    } catch (err) {
+      // Ya existe: no hay nada que hacer
+    }
 
     console.log("Iniciando creación de la tabla Orders...");
 
