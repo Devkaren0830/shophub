@@ -10,6 +10,8 @@ const access = {
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
+  // Bases en la nube (TiDB, Aiven...) exigen TLS: DB_SSL=true
+  ...(process.env.DB_SSL === "true" && { ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true } }),
 };
 
 const pool = mysql.createPool(access);
