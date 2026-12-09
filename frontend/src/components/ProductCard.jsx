@@ -146,7 +146,6 @@ const CardContent = ({ product, onAddToCart, isAlert = false, onReviewsChange })
                 <p>{product.description}</p>
               </div>
             )}
-            <ProductReviews productId={product.id} onChange={onReviewsChange} />
           </div>
         )}
       </div>
@@ -209,6 +208,9 @@ const CardContent = ({ product, onAddToCart, isAlert = false, onReviewsChange })
             {hasStock(product.stock) ? "＋" : "✕"}
           </button>
         </div>
+        {isAlert && (
+          <ProductReviews productId={product.id} onChange={onReviewsChange} />
+        )}
       </div>
     </div>
   );

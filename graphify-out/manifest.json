@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/ProductCard.jsx": {
-    "mtime": 1796836779.7907522,
-    "seen": 1796839181.5290606,
-    "ast_hash": "271b04d7ec7aa0bf2bb4b320ec5d8eac",
+    "mtime": 1796840323.6210723,
+    "seen": 1796840550.470691,
+    "ast_hash": "e0d53f505448a43d4fe8983befaf534c",
     "semantic_hash": ""
   },
   "frontend/src/components/ProtectedRoute.jsx": {
@@ -552,9 +552,9 @@
     "semantic_hash": ""
   },
   "Tienda/scripts/add-descriptions.js": {
-    "mtime": 1796836815.122048,
-    "seen": 1796839181.5288417,
-    "ast_hash": "750d7300d2bf4943aa59f10ceff24365",
+    "mtime": 1796839416.98643,
+    "seen": 1796840550.4704754,
+    "ast_hash": "9efd714bb09592d88a694202e8f54157",
     "semantic_hash": ""
   },
   "Tienda/src/controller/reviews.js": {
