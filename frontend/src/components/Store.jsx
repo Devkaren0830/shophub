@@ -86,7 +86,7 @@ export default function Store() {
         const mappedProducts = response.data.map((p) => ({
           ...p,
           price: p.price || 0,
-          rating: p.rating || 5,
+          rating: p.rating || 0,
           reviews: p.reviews || 0,
           category: p.category || "General",
         }));

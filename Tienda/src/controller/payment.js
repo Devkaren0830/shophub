@@ -69,6 +69,8 @@ class PaymentController {
         payment_method_types: ["card"],
         line_items: lineItems,
         mode: "payment",
+        // Debe ser ≥ 30 min; el pedido sin pagar se cancela a los 35 (jobs/expirePendingOrders.js)
+        expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
         success_url: `${frontendUrl}/myorders?payment_status=success&orderId=${orderId}`,
         cancel_url: `${frontendUrl}/myorders?payment_status=cancelled&orderId=${orderId}`,
         metadata: {
@@ -122,12 +124,18 @@ class PaymentController {
         );
 
         if (orderId && paymentStatus === "paid") {
-          // Actualizar el estado de la orden a 'confirmed'
-          await this.db.query("UPDATE Orders SET status = ? WHERE id = ?", [
-            "confirmed",
-            orderId,
-          ]);
-          console.log(`Orden ${orderId} actualizada a 'confirmed'.`);
+          // Solo confirma pedidos pendientes; uno ya cancelado (p. ej. por expirar) no se reactiva
+          const [upd] = await pool.query(
+            "UPDATE Orders SET status = 'confirmed' WHERE id = ? AND status = 'pending'",
+            [orderId],
+          );
+          if (upd.affectedRows) {
+            console.log(`Orden ${orderId} actualizada a 'confirmed'.`);
+          } else {
+            console.warn(
+              `Pago recibido para la orden ${orderId}, que ya no está pendiente: revisar/reembolsar.`,
+            );
+          }
         }
         break;
       }

@@ -52,6 +52,14 @@ export default async function setup() {
       // Ya existe: no hay nada que hacer
     }
 
+    // Bases de datos creadas antes de existir la descripción
+    try {
+      await utils.pool.execute("ALTER TABLE Products ADD COLUMN description TEXT NULL");
+      console.log("Columna description añadida a Products.");
+    } catch (err) {
+      // Ya existe: no hay nada que hacer
+    }
+
     console.log("Iniciando creación de la tabla Orders...");
 
     const schema3 = `
@@ -88,6 +96,20 @@ export default async function setup() {
         status VARCHAR(50),
         location VARCHAR(255) NOT NULL,
         note VARCHAR(500),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    `,
+    );
+
+    // Reseñas de clientes (una por usuario y producto)
+    await utils.createTable(
+      "ProductReviews",
+      `
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        product_id INT NOT NULL,
+        user_id VARCHAR(255) NOT NULL,
+        user_name VARCHAR(255),
+        rating TINYINT NOT NULL,
+        comment VARCHAR(1000),
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     `,
     );

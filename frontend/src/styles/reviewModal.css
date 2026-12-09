@@ -1,0 +1,27 @@
+.review-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+.review-modal { position: relative; width: 100%; max-width: 460px; background: var(--component-bg, #1c1c20); color: var(--text-primary, #fff); border: 1px solid var(--component-border, rgba(255,255,255,0.1)); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.review-modal h3 { margin: 0; font-size: 1.3rem; }
+.review-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: var(--text-muted, #aaa); font-size: 1.1rem; cursor: pointer; }
+.review-product { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.review-product img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.review-stars { display: flex; align-items: center; gap: 2px; }
+.review-stars button { background: none; border: none; padding: 0 2px; font-size: 2rem; line-height: 1; color: #4b5563; cursor: pointer; transition: transform 0.1s; }
+.review-stars button.on { color: #f59e0b; }
+.review-stars button:hover { transform: scale(1.15); }
+.review-label { margin-left: 10px; font-size: 0.9rem; color: var(--text-muted, #aaa); }
+.review-modal textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 2px solid var(--component-border, rgba(255,255,255,0.15)); border-radius: 10px; background: var(--bg-secondary, #141417); color: var(--text-primary, #fff); font: inherit; resize: vertical; }
+.review-modal textarea:focus { outline: none; border-color: var(--color-primary, #d4a73c); }
+.review-error { margin: 0; color: #f87171; font-size: 0.85rem; }
+.review-send { padding: 12px; border: none; border-radius: 10px; background: var(--color-primary, #d4a73c); color: var(--on-primary, #111); font-weight: 700; cursor: pointer; }
+.review-send:disabled { opacity: 0.6; cursor: default; }
+
+/* En Mis pedidos */
+.review-prompt { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0; padding: 14px 16px; border-radius: 12px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); }
+.review-prompt strong { display: block; }
+.review-prompt span { font-size: 0.85rem; color: var(--text-muted, #aaa); }
+.review-prompt button, .item-review-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--color-primary, #d4a73c); background: transparent; color: var(--color-primary, #d4a73c); font-weight: 600; cursor: pointer; }
+.review-prompt button:hover, .item-review-btn:hover { background: var(--color-primary, #d4a73c); color: var(--on-primary, #111); }
+.item-reviewed { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.85rem; color: var(--text-muted, #aaa); }
+.item-reviewed .stars { color: #f59e0b; }
+.item-reviewed button { background: none; border: none; color: var(--color-primary, #d4a73c); cursor: pointer; text-decoration: underline; }
+.item-review-btn { margin-top: 8px; }

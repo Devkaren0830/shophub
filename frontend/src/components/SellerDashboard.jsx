@@ -131,6 +131,24 @@ const SellerDashboard = ({ id_vendedor }) => {
     );
   }
 
+  const descargarExcel = async () => {
+    try {
+      const res = await axios.get(`${API_URL}/download-excel`, {
+        headers: { Authorization: token },
+        responseType: "blob",
+      });
+      const url = URL.createObjectURL(res.data);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "reporte-ventas.xlsx";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("No se pudo descargar el reporte:", e);
+      alert("No se pudo descargar el reporte de Excel.");
+    }
+  };
+
   const metricas = data?.metricas || { totalVendido: 0, ingresosTotales: 0, totalStock: 0 };
   const topProductos = data?.topProductos || [];
   const grafica = data?.grafica || [];
@@ -214,6 +232,9 @@ const SellerDashboard = ({ id_vendedor }) => {
             }}
           >
             Mes Específico
+          </button>
+          <button className="filter-btn" onClick={descargarExcel}>
+            ⬇ Descargar Excel
           </button>
         </motion.div>
       </div>

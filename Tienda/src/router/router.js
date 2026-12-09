@@ -1,5 +1,5 @@
 import ProductController from "../controller/product.js";
-import { requireSeller } from "../middleware/requireSeller.js";
+import { requireSeller, requireProductOwner } from "../middleware/requireSeller.js";
 import OrderController from "../controller/orders.js";
 import multer from "multer";
 import { Router } from "express";
@@ -21,6 +21,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import CartController from "../controller/cart.js";
 import PaymentController from "../controller/payment.js";
+import ReviewController from "../controller/reviews.js";
 import { ventasController } from "../controller/ventasController.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -31,6 +32,7 @@ const router = Router();
 const User = new UserController();
 const produc_controller = new ProductController();
 const order_controller = new OrderController();
+const review_controller = new ReviewController();
 const chat_controller = new ChatController();
 const payment_controller = new PaymentController();
 const ventas_controller = new ventasController();
@@ -38,15 +40,22 @@ const ventas_controller = new ventasController();
 router.post(
   `/addProduct`,
   validateToken,
+  requireSeller,
   upload.array("images", 10), // Acepta hasta 10 imágenes
   validateSchema(productSchema),
   produc_controller.addProduct,
 );
 router.get("/getProducts", produc_controller.getProducts);
 router.get("/get-product/:id", produc_controller.getProductById);
+router.get("/my-reviews", validateToken, review_controller.getMyReviews);
+router.get("/products/:id/reviews", review_controller.getReviews);
+router.get("/products/:id/can-review", validateToken, review_controller.canReview);
+router.post("/products/:id/reviews", validateToken, review_controller.saveReview);
 router.put(
   "/updateProduct/:id",
   validateToken,
+  requireSeller,
+  requireProductOwner,
   upload.array("images", 10),
   validateSchema(productSchema),
   produc_controller.updateProduct,
@@ -54,6 +63,8 @@ router.put(
 router.delete(
   "/deleteProduct/:id",
   validateToken,
+  requireSeller,
+  requireProductOwner,
   produc_controller.deleteProduct,
 );
 router.post("/register", validateSchema(validatorRegister), User.register);
@@ -125,13 +136,21 @@ const cart_controller = new CartController();
 router.post("/AddCart", validateToken, cart_controller.addItem);
 router.get("/cart", validateToken, cart_controller.getItems);
 router.put("/cart", validateToken, cart_controller.updateItem);
-router.delete("/cart/:cartId", validateToken, cart_controller.deleteItem);
 router.delete("/cart/clear", validateToken, cart_controller.clearCart);
+router.delete("/cart/:cartId", validateToken, cart_controller.deleteItem);
 
 // ventas estadisticas
 router.get(
   "/estadisticas/:id_vendedor",
   validateToken,
+  requireSeller,
+  (req, res, next) => {
+    // Un vendedor solo puede ver sus propias estadísticas
+    if (String(req.params.id_vendedor) !== String(req.user.id)) {
+      return res.status(403).json({ message: "No autorizado" });
+    }
+    next();
+  },
   ventas_controller.getVentasEstadisticas,
 );
 
@@ -139,6 +158,7 @@ router.get(
 router.get(
   '/download-excel',
   validateToken,
+  requireSeller,
   ventas_controller.downloadExcelReport
 )
 

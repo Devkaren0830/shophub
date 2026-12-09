@@ -1,4 +1,5 @@
 import { server, io } from "./server.js";
+import { startPendingOrdersJob } from "./jobs/expirePendingOrders.js";
 
 // Make io global so controllers can use it
 global.io = io;
@@ -15,4 +16,5 @@ process.on("unhandledRejection", (reason, promise) => {
 
 server.listen(process.env.PORT, () => {
   console.log(`server is run in port ${process.env.PORT}`);
+  startPendingOrdersJob();
 });

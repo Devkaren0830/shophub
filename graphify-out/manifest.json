@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "Tienda/package.json": {
-    "mtime": 1796514702.208759,
-    "seen": 1796585614.0444896,
-    "ast_hash": "57dae16149a8026c36362aee9f9c17f5",
+    "mtime": 1796837743.1120594,
+    "seen": 1796839181.528835,
+    "ast_hash": "4a531929fdc1d5caf76884adb34192c0",
     "semantic_hash": ""
   },
   "Tienda/src/config/cloudinary.js": {
@@ -18,15 +18,15 @@
     "semantic_hash": ""
   },
   "Tienda/src/config/create_tables.js": {
-    "mtime": 1796562979.1297035,
-    "seen": 1796585614.0444949,
-    "ast_hash": "504c19f5e98360c13403e596a8ec23ef",
+    "mtime": 1796836770.0244987,
+    "seen": 1796839181.5288594,
+    "ast_hash": "eb2058481e913d6c6b9353516845d114",
     "semantic_hash": ""
   },
   "Tienda/src/config/db.js": {
-    "mtime": 1778540183.6144743,
-    "seen": 1796585614.0444977,
-    "ast_hash": "50a574c4d4535ad0b2dc27382e317d49",
+    "mtime": 1796837743.1135125,
+    "seen": 1796839181.5288632,
+    "ast_hash": "e5a0a0066f6ea55ebaf021583b9587fd",
     "semantic_hash": ""
   },
   "Tienda/src/config/db_conection.js": {
@@ -60,33 +60,33 @@
     "semantic_hash": ""
   },
   "Tienda/src/controller/orders.js": {
-    "mtime": 1796577202.5099604,
-    "seen": 1796585614.0445132,
-    "ast_hash": "b0048ad95ce09dd5dee74faf9db458d9",
+    "mtime": 1796837743.1145124,
+    "seen": 1796839181.5288868,
+    "ast_hash": "d03ad97f78531fe2aade3c669182cbe9",
     "semantic_hash": ""
   },
   "Tienda/src/controller/payment.js": {
-    "mtime": 1796756062.161761,
-    "seen": 1796756079.1469755,
-    "ast_hash": "68079dc4f1c4dec07f55127b55f796c7",
+    "mtime": 1796837759.0248435,
+    "seen": 1796839181.5288901,
+    "ast_hash": "c5ba52b409dbebbfb9bba141c1fe912f",
     "semantic_hash": ""
   },
   "Tienda/src/controller/product.js": {
-    "mtime": 1796504681.1925797,
-    "seen": 1796585614.0445187,
-    "ast_hash": "1cb4ff07861fb9a7f1c460d10c8a9b9d",
+    "mtime": 1796838233.3949275,
+    "seen": 1796839181.5288935,
+    "ast_hash": "5cee0de5e7c6f106154ed70bbc6fcdc6",
     "semantic_hash": ""
   },
   "Tienda/src/controller/users.js": {
-    "mtime": 1796514725.5487142,
-    "seen": 1796585614.0445213,
-    "ast_hash": "f305a6371633e0b51b8b3db8203afaa9",
+    "mtime": 1796837743.112972,
+    "seen": 1796839181.5289004,
+    "ast_hash": "f9072d74a821649b52782d01e3852704",
     "semantic_hash": ""
   },
   "Tienda/src/controller/ventasController.js": {
-    "mtime": 1782133265.7824783,
-    "seen": 1796585614.0445242,
-    "ast_hash": "9fe54fcc5e3609efd2b192708e995650",
+    "mtime": 1796837945.779495,
+    "seen": 1796839181.5289035,
+    "ast_hash": "20d1ac1ddec7d9a3d6440436b3e6f4e9",
     "semantic_hash": ""
   },
   "Tienda/src/email/emailTemplates.js": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "Tienda/src/index.js": {
-    "mtime": 1781195630.1067262,
-    "seen": 1796585614.044534,
-    "ast_hash": "3a9b948c4c849c2353eb31363f23a80d",
+    "mtime": 1796837759.0244558,
+    "seen": 1796839181.5289145,
+    "ast_hash": "13a5f411c7ac0752a15138d44116705a",
     "semantic_hash": ""
   },
   "Tienda/src/libs/jwt.js": {
@@ -144,15 +144,15 @@
     "semantic_hash": ""
   },
   "Tienda/src/router/router.js": {
-    "mtime": 1796589061.82624,
-    "seen": 1796589092.4002314,
-    "ast_hash": "2976445a35d4aed123d3a5dc43b562d9",
+    "mtime": 1796838608.8696523,
+    "seen": 1796839181.528947,
+    "ast_hash": "ae50910a7d80d9991317007951495b78",
     "semantic_hash": ""
   },
   "Tienda/src/server.js": {
-    "mtime": 1796756054.5563796,
-    "seen": 1796756079.1470265,
-    "ast_hash": "61cccafea1f9253e597b1a65d88e4b2d",
+    "mtime": 1796837743.1138816,
+    "seen": 1796839181.5289505,
+    "ast_hash": "a37ed07a516e6fba857a76af5906d3e1",
     "semantic_hash": ""
   },
   "Tienda/src/utilities/files.js": {
@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/AdminDashboard.jsx": {
-    "mtime": 1796672989.4092693,
-    "seen": 1796673024.0617821,
-    "ast_hash": "d9bb8e331939d74c58dfe2de30a3081b",
+    "mtime": 1796838233.3955865,
+    "seen": 1796839181.52902,
+    "ast_hash": "01230b63bd3e7b5923085f4da836b99b",
     "semantic_hash": ""
   },
   "frontend/src/components/AdminOrders.jsx": {
@@ -306,9 +306,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/MyOrders.jsx": {
-    "mtime": 1796563001.6733427,
-    "seen": 1796585614.044648,
-    "ast_hash": "88016d60ab7446bd0c93b51f732fb208",
+    "mtime": 1796838790.8576663,
+    "seen": 1796839181.5290534,
+    "ast_hash": "0656abeb50604b1241148bf67c096aab",
     "semantic_hash": ""
   },
   "frontend/src/components/PageTransition.jsx": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/ProductCard.jsx": {
-    "mtime": 1796503880.6786423,
-    "seen": 1796585614.0446577,
-    "ast_hash": "4d341c70524c4d40d3ae03c136a25915",
+    "mtime": 1796836779.7907522,
+    "seen": 1796839181.5290606,
+    "ast_hash": "271b04d7ec7aa0bf2bb4b320ec5d8eac",
     "semantic_hash": ""
   },
   "frontend/src/components/ProtectedRoute.jsx": {
@@ -336,15 +336,15 @@
     "semantic_hash": ""
   },
   "frontend/src/components/SellerDashboard.jsx": {
-    "mtime": 1796672989.4103394,
-    "seen": 1796673024.0618439,
-    "ast_hash": "ddaf1cb876051238b2764e0c834ec982",
+    "mtime": 1796837772.9268029,
+    "seen": 1796839181.5290775,
+    "ast_hash": "ef0d796513a95ca3f3ef30514a0a9daf",
     "semantic_hash": ""
   },
   "frontend/src/components/Store.jsx": {
-    "mtime": 1796515311.6620395,
-    "seen": 1796585614.0446706,
-    "ast_hash": "e6300ea6233bbf5185e147f8d29697b1",
+    "mtime": 1796836272.6862998,
+    "seen": 1796839181.529081,
+    "ast_hash": "e189ad6b86cf92d1e26843f11b559020",
     "semantic_hash": ""
   },
   "frontend/src/components/SuccessAlert.jsx": {
@@ -522,9 +522,9 @@
     "semantic_hash": ""
   },
   "Tienda/src/middleware/requireSeller.js": {
-    "mtime": 1796589061.7726643,
-    "seen": 1796589092.4002082,
-    "ast_hash": "ef04fb381288bc4c661265caf0b329ab",
+    "mtime": 1796837233.5314488,
+    "seen": 1796839181.528925,
+    "ast_hash": "0d31c74f35e051faf7193b4736f5e2da",
     "semantic_hash": ""
   },
   "frontend/src/common/api/config.js": {
@@ -537,6 +537,54 @@
     "mtime": 1796673002.7494836,
     "seen": 1796673024.0619135,
     "ast_hash": "1eb595ef3245e951e6231fc4d6b09432",
+    "semantic_hash": ""
+  },
+  "Tienda/scripts/seed-demo.js": {
+    "mtime": 1796766866.7414806,
+    "seen": 1796767080.1842654,
+    "ast_hash": "b9aeadef33eacff317dbf5ce9495aa49",
+    "semantic_hash": ""
+  },
+  "frontend/vercel.json": {
+    "mtime": 1796756700.4520988,
+    "seen": 1796767080.1845734,
+    "ast_hash": "3ce034f37a6661efc8073a99b87d2c87",
+    "semantic_hash": ""
+  },
+  "Tienda/scripts/add-descriptions.js": {
+    "mtime": 1796836815.122048,
+    "seen": 1796839181.5288417,
+    "ast_hash": "750d7300d2bf4943aa59f10ceff24365",
+    "semantic_hash": ""
+  },
+  "Tienda/src/controller/reviews.js": {
+    "mtime": 1796838608.8688133,
+    "seen": 1796839181.5288966,
+    "ast_hash": "c2ab7ab3aeaf9b79ab91db0df3bf6abf",
+    "semantic_hash": ""
+  },
+  "Tienda/src/jobs/expirePendingOrders.js": {
+    "mtime": 1796837758.9952483,
+    "seen": 1796839181.5289176,
+    "ast_hash": "ae8e66e647d8ebb7bd72c1ef5f782b1f",
+    "semantic_hash": ""
+  },
+  "frontend/src/common/api/reviews.js": {
+    "mtime": 1796838608.86987,
+    "seen": 1796839181.5290017,
+    "ast_hash": "611e6a1e57d0de1d447315575b4aaea2",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ProductReviews.jsx": {
+    "mtime": 1796836669.5349545,
+    "seen": 1796839181.5290637,
+    "ast_hash": "17468b5d8603f1202599f912160c3579",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ReviewModal.jsx": {
+    "mtime": 1796838608.897535,
+    "seen": 1796839181.5290737,
+    "ast_hash": "666244b7f5c0bc4f86e3bff509e0f0c6",
     "semantic_hash": ""
   },
   "Tienda/package-lock.json": {

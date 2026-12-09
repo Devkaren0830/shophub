@@ -25,6 +25,7 @@ export default function AdminDashboard() {
     name: "",
     price: "",
     stock: "",
+    description: "",
     images: [],
     imageUrl: "",
     retainedImages: [],
@@ -86,7 +87,7 @@ export default function AdminDashboard() {
       const res = await fetch(`${API_URL}/getProducts`);
       const data = await res.json();
       if (Array.isArray(data)) {
-        setProducts(data.map((p) => ({ ...p, sales: 0 })));
+        setProducts(data.map((p) => ({ ...p, sales: Number(p.sales) || 0, revenue: Number(p.revenue) || 0 })));
       } else {
         setProducts([]);
       }
@@ -133,6 +134,7 @@ export default function AdminDashboard() {
       fd.append("name", formData.name);
       fd.append("price", formData.price);
       fd.append("stock", formData.stock);
+      fd.append("description", formData.description);
 
       if (formData.images.length > 0) {
         formData.images.forEach((file) => {
@@ -192,6 +194,7 @@ export default function AdminDashboard() {
         name: "",
         price: "",
         stock: "",
+        description: "",
         images: [],
         imageUrl: "",
         retainedImages: [],
@@ -207,6 +210,7 @@ export default function AdminDashboard() {
       name: product.name,
       price: product.price.toString(),
       stock: product.stock.toString(),
+      description: product.description || "",
       images: [],
       imageUrl: "",
       retainedImages:
@@ -241,7 +245,7 @@ export default function AdminDashboard() {
   };
 
   const totalSales = products.reduce(
-    (sum, p) => sum + p.sales * parseFloat(p.price || 0),
+    (sum, p) => sum + (p.revenue || 0),
     0,
   );
   const totalProducts = products.reduce(
@@ -365,6 +369,7 @@ export default function AdminDashboard() {
                     name: "",
                     price: "",
                     stock: "",
+                    description: "",
                     images: [],
                     imageUrl: "",
                     retainedImages: [],
@@ -416,31 +421,45 @@ export default function AdminDashboard() {
                       required
                     />
                   </div>
+                  <div className="form-group">
+                    <label>Enlace de la imagen (opcional)</label>
+                    <input
+                      type="url"
+                      name="imageUrl"
+                      value={formData.imageUrl}
+                      onChange={handleFormChange}
+                      placeholder="https://ejemplo.com/foto.jpg"
+                    />
+                    {formData.imageUrl.trim() && (
+                      <div className="image-preview-grid" style={{ marginTop: "10px" }}>
+                        <div className="preview-item">
+                          <img
+                            src={formData.imageUrl.trim()}
+                            alt="Vista previa del enlace"
+                            className="preview-img"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <div
                   className="form-group full-width"
                   style={{ marginBottom: "20px" }}
                 >
-                  <label>Enlace de la imagen (opcional)</label>
-                  <input
-                    type="url"
-                    name="imageUrl"
-                    value={formData.imageUrl}
+                  <label>Descripción</label>
+                  <textarea
+                    name="description"
+                    value={formData.description}
                     onChange={handleFormChange}
-                    placeholder="https://ejemplo.com/foto.jpg"
+                    rows={4}
+                    maxLength={2000}
+                    placeholder="Describe el producto: características, materiales, uso..."
                   />
-                  {formData.imageUrl.trim() && (
-                    <div className="image-preview-grid" style={{ marginTop: "10px" }}>
-                      <div className="preview-item">
-                        <img
-                          src={formData.imageUrl.trim()}
-                          alt="Vista previa del enlace"
-                          className="preview-img"
-                        />
-                      </div>
-                    </div>
-                  )}
+                  <small className="field-hint">
+                    {formData.description.length}/2000
+                  </small>
                 </div>
 
                 <div
@@ -567,7 +586,7 @@ export default function AdminDashboard() {
                         </td>
                         <td className="product-sales">{product.sales}</td>
                         <td className="product-revenue">
-                          {formatCOP(product.sales * parseFloat(product.price))}
+                          {formatCOP(product.revenue || 0)}
                         </td>
                         <td className="actions">
                           <button

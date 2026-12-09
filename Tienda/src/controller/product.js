@@ -23,6 +23,7 @@ class ProductController {
     try {
       const { name, price, stock } = req.body;
       const category = req.body.category || "General";
+      const description = String(req.body.description || "").trim().slice(0, 2000);
 
       let imagePaths = [];
       if (req.files && req.files.length > 0) {
@@ -53,6 +54,7 @@ class ProductController {
         price,
         stock,
         category,
+        description,
         image: imagePaths[0],
         id_user: req.user.id,
       });
@@ -88,16 +90,45 @@ class ProductController {
         return res.status(200).json([]);
       }
 
-      // Para cada producto, obtenemos sus imágenes
-      const productsWithImages = await Promise.all(
-        products.map(async (product) => {
-          const images = await this.db.query(
-            "SELECT * FROM ProductImages WHERE product_id = ?",
-            [product.id],
-          );
-          return { ...product, images };
-        }),
+      // Unidades vendidas por producto (los pedidos cancelados no cuentan)
+      const salesRows = await this.db.query(
+        `SELECT oi.product_id, COALESCE(SUM(oi.quantity), 0) AS sales,
+                COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS revenue
+         FROM OrderItems oi
+         JOIN Orders o ON o.id = oi.order_id
+         WHERE o.status <> 'cancelled'
+         GROUP BY oi.product_id`,
       );
+      const salesMap = new Map(
+        salesRows.map((r) => [r.product_id, { sales: Number(r.sales), revenue: Number(r.revenue) }]),
+      );
+
+      // Promedio y cantidad de reseñas por producto
+      const reviewRows = await this.db.query(
+        `SELECT product_id, COUNT(*) AS reviews, AVG(rating) AS rating
+         FROM ProductReviews GROUP BY product_id`,
+      );
+      const reviewMap = new Map(reviewRows.map((r) => [r.product_id, r]));
+
+      // Todas las imágenes en una sola consulta
+      const allImages = await this.db.query("SELECT * FROM ProductImages");
+      const imagesMap = new Map();
+      for (const img of allImages) {
+        if (!imagesMap.has(img.product_id)) imagesMap.set(img.product_id, []);
+        imagesMap.get(img.product_id).push(img);
+      }
+
+      const productsWithImages = products.map((product) => {
+        const rv = reviewMap.get(product.id);
+        return {
+          ...product,
+          sales: salesMap.get(product.id)?.sales || 0,
+          revenue: salesMap.get(product.id)?.revenue || 0,
+          reviews: rv ? Number(rv.reviews) : 0,
+          rating: rv ? Math.round(Number(rv.rating) * 10) / 10 : 0,
+          images: imagesMap.get(product.id) || [],
+        };
+      });
 
       res.status(200).json(productsWithImages);
     } catch (error) {
@@ -110,6 +141,7 @@ class ProductController {
     try {
       const { id } = req.params;
       const { name, price, stock } = req.body;
+      const description = String(req.body.description || "").trim().slice(0, 2000);
 
       // Verificar que el producto existe
       const existing = await this.db.query(
@@ -122,8 +154,8 @@ class ProductController {
 
       // Actualizar los campos del producto
       await this.db.query(
-        "UPDATE Products SET name = ?, price = ?, stock = ? WHERE id = ?",
-        [name, price, stock, id],
+        "UPDATE Products SET name = ?, price = ?, stock = ?, description = ? WHERE id = ?",
+        [name, price, stock, description, id],
       );
 
       // Procesar imágenes eliminadas (las que ya no vienen en retainedImages)
@@ -234,6 +266,22 @@ class ProductController {
       );
 
       product[0].images = images;
+
+      const [stats] = await this.db.query(
+        "SELECT COUNT(*) AS reviews, AVG(rating) AS rating FROM ProductReviews WHERE product_id = ?",
+        [id],
+      );
+      product[0].reviews = Number(stats?.reviews || 0);
+      product[0].rating = stats?.rating
+        ? Math.round(Number(stats.rating) * 10) / 10
+        : 0;
+      const [sold] = await this.db.query(
+        `SELECT COALESCE(SUM(oi.quantity), 0) AS sales FROM OrderItems oi
+         JOIN Orders o ON o.id = oi.order_id
+         WHERE oi.product_id = ? AND o.status <> 'cancelled'`,
+        [id],
+      );
+      product[0].sales = Number(sold?.sales || 0);
       res.status(200).json({ ...product[0], success: true });
     } catch (error) {
       console.error("Error getting product by ID:", error);

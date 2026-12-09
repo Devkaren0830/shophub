@@ -6,6 +6,7 @@ class OrderController {
   db = new bd_consultas(pool);
 
   createOrder = async (req, res) => {
+    const conn = await pool.getConnection();
     try {
       const { items, shipping_address } = req.body;
       const userId = req.user.id;
@@ -16,6 +17,8 @@ class OrderController {
           .json({ error: "Order must contain at least one item" });
       }
 
+      await conn.beginTransaction();
+
       let total = 0;
       const itemsWithPrice = [];
 
@@ -23,53 +26,58 @@ class OrderController {
         const productId = item.product_id;
         const quantity = parseInt(item.quantity);
 
-        const product = await this.db.get("Products", productId);
+        if (!Number.isInteger(quantity) || quantity < 1) {
+          await conn.rollback();
+          return res.status(400).json({ error: "Cantidad inválida" });
+        }
 
-        if (!product || product.length === 0) {
+        const [rows] = await conn.query(
+          "SELECT id, name, price, stock FROM Products WHERE id = ? FOR UPDATE",
+          [productId],
+        );
+        const product = rows[0];
+
+        if (!product) {
+          await conn.rollback();
           return res
             .status(404)
             .json({ error: `Product ${productId} not found` });
         }
 
-        if (product[0].stock < quantity) {
+        // Descuento atómico: solo si todavía hay stock suficiente
+        const [upd] = await conn.query(
+          "UPDATE Products SET stock = stock - ? WHERE id = ? AND stock >= ?",
+          [quantity, productId, quantity],
+        );
+        if (upd.affectedRows === 0) {
+          await conn.rollback();
           return res.status(400).json({
-            error: `Insufficient stock for product ${product[0].name}. Available: ${product[0].stock}`,
+            error: `Insufficient stock for product ${product.name}. Available: ${product.stock}`,
           });
         }
 
-        const itemTotal = product[0].price * quantity;
-        total += itemTotal;
-
+        total += product.price * quantity;
         itemsWithPrice.push({
           product_id: productId,
           quantity,
-          unit_price: product[0].price,
+          unit_price: product.price,
         });
       }
 
-      const orderData = {
-        user_id: userId,
-        status: "pending",
-        total,
-        shipping_address: shipping_address || "",
-      };
-
-      const orderResult = await this.db.save("Orders", orderData);
+      const [orderResult] = await conn.query(
+        "INSERT INTO Orders (user_id, status, total, shipping_address) VALUES (?, 'pending', ?, ?)",
+        [userId, total, shipping_address || ""],
+      );
       const orderId = orderResult.insertId;
 
       for (const item of itemsWithPrice) {
-        await this.db.save("OrderItems", {
-          order_id: orderId,
-          product_id: item.product_id,
-          quantity: item.quantity,
-          unit_price: item.unit_price,
-        });
-
-        await this.db.query(
-          "UPDATE Products SET stock = stock - ? WHERE id = ?",
-          [item.quantity, item.product_id],
+        await conn.query(
+          "INSERT INTO OrderItems (order_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)",
+          [orderId, item.product_id, item.quantity, item.unit_price],
         );
       }
+
+      await conn.commit();
 
       res.status(201).json({
         message: "Order created successfully",
@@ -77,20 +85,49 @@ class OrderController {
         total,
       });
     } catch (error) {
+      await conn.rollback().catch(() => {});
       console.error("Error creating order:", error);
       res.status(500).json({ error: "Internal server error" });
+    } finally {
+      conn.release();
     }
   };
 
-  // Adjunta el historial de seguimiento (más reciente primero)
+  // Adjunta el historial de seguimiento (más reciente primero) con una sola consulta
   attachTracking = async (orders) => {
-    for (const o of orders) {
-      o.tracking = await this.db.query(
-        "SELECT id, status, location, note, created_at FROM OrderTracking WHERE order_id = ? ORDER BY created_at DESC, id DESC",
-        [o.id],
-      );
+    if (!orders.length) return orders;
+    const ids = orders.map((o) => o.id);
+    const rows = await this.db.query(
+      `SELECT id, order_id, status, location, note, created_at FROM OrderTracking
+       WHERE order_id IN (${ids.map(() => "?").join(",")})
+       ORDER BY created_at DESC, id DESC`,
+      ids,
+    );
+    const byOrder = new Map();
+    for (const r of rows) {
+      if (!byOrder.has(r.order_id)) byOrder.set(r.order_id, []);
+      byOrder.get(r.order_id).push(r);
     }
+    for (const o of orders) o.tracking = byOrder.get(o.id) || [];
     return orders;
+  };
+
+  // Adjunta los productos de cada pedido con una sola consulta
+  attachItems = async (orders, withImage = false) => {
+    if (!orders.length) return orders;
+    const ids = orders.map((o) => o.id);
+    const items = await this.db.query(
+      `SELECT oi.*, p.name${withImage ? ", p.image" : ""}
+       FROM OrderItems oi JOIN Products p ON oi.product_id = p.id
+       WHERE oi.order_id IN (${ids.map(() => "?").join(",")})`,
+      ids,
+    );
+    const byOrder = new Map();
+    for (const it of items) {
+      if (!byOrder.has(it.order_id)) byOrder.set(it.order_id, []);
+      byOrder.get(it.order_id).push(it);
+    }
+    return orders.map((o) => ({ ...o, items: byOrder.get(o.id) || [] }));
   };
 
   addTracking = async (req, res) => {
@@ -117,24 +154,11 @@ class OrderController {
   getUserOrders = async (req, res) => {
     try {
       const userId = req.user.id;
-      console.log("Fetching orders for user:", userId);
-
       const orders = await this.db.query(
         "SELECT * FROM Orders WHERE user_id = ? ORDER BY created_at DESC",
         [userId],
       );
-      console.log("Orders found:", orders.length);
-
-      const ordersWithItems = await Promise.all(
-        orders.map(async (order) => {
-          const items = await this.db.query(
-            "SELECT oi.*, p.name, p.image FROM OrderItems oi JOIN Products p ON oi.product_id = p.id WHERE oi.order_id = ?",
-            [order.id],
-          );
-          return { ...order, items };
-        }),
-      );
-
+      const ordersWithItems = await this.attachItems(orders, true);
       await this.attachTracking(ordersWithItems);
       res.status(200).json(ordersWithItems);
     } catch (error) {
@@ -145,21 +169,11 @@ class OrderController {
 
   getAllOrders = async (req, res) => {
     try {
-      // Obtener solo las órdenes; la información del usuario se gestiona en MongoDB
+      // La información del usuario se gestiona en MongoDB
       const orders = await this.db.query(
         `SELECT * FROM Orders ORDER BY created_at DESC`,
       );
-
-      const ordersWithItems = await Promise.all(
-        orders.map(async (order) => {
-          const items = await this.db.query(
-            "SELECT oi.*, p.name FROM OrderItems oi JOIN Products p ON oi.product_id = p.id WHERE oi.order_id = ?",
-            [order.id],
-          );
-          return { ...order, items };
-        }),
-      );
-
+      const ordersWithItems = await this.attachItems(orders);
       await this.attachTracking(ordersWithItems);
       res.status(200).json(ordersWithItems);
     } catch (error) {
@@ -215,6 +229,17 @@ class OrderController {
         status,
         id,
       ]);
+
+      // Si se cancela un pedido activo, los productos vuelven al inventario
+      if (status === "cancelled" && order[0].status !== "cancelled") {
+        await this.db.query(
+          `UPDATE Products p
+           JOIN OrderItems oi ON oi.product_id = p.id
+           SET p.stock = p.stock + oi.quantity
+           WHERE oi.order_id = ?`,
+          [id],
+        );
+      }
 
       // Cada cambio de estado queda en el historial (con lugar y nota si se envían)
       const defaults = {

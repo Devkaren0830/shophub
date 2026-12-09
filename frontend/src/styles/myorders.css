@@ -405,3 +405,11 @@
     height: 60px;
   }
 }
+
+/* Filtro por estado */
+.status-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.status-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--component-border); background: var(--component-bg); color: var(--text-muted); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; }
+.status-tab:hover { color: var(--text-primary); border-color: var(--color-primary); }
+.status-tab.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--on-primary, #111); }
+.status-tab-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: rgba(128,128,128,0.2); font-size: 0.75rem; text-align: center; }
+.status-tab.active .status-tab-count { background: rgba(0,0,0,0.2); }

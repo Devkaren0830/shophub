@@ -51,7 +51,7 @@ export class ventasController {
         FROM OrderItems oi
         JOIN Products p ON oi.product_id = p.id
         JOIN Orders o ON oi.order_id = o.id
-        WHERE p.id_user = ? AND ${dateConditionSql}
+        WHERE (p.id_user = ? OR p.id_user IS NULL) AND o.status <> 'cancelled' AND ${dateConditionSql}
       `;
       const [resumenResults] = await pool.query(queryResumen, queryParams);
       const totalVendido = Number(resumenResults[0].total_vendido_rango);
@@ -61,7 +61,7 @@ export class ventasController {
       const queryInventario = `
         SELECT COALESCE(SUM(stock), 0) AS total_stock
         FROM Products
-        WHERE id_user = ?
+        WHERE (id_user = ? OR id_user IS NULL)
       `;
       const [inventarioResults] = await pool.query(queryInventario, [
         id_vendedor,
@@ -80,7 +80,7 @@ export class ventasController {
         FROM Products p
         JOIN OrderItems oi ON p.id = oi.product_id
         JOIN Orders o ON oi.order_id = o.id
-        WHERE p.id_user = ? AND ${dateConditionSql}
+        WHERE (p.id_user = ? OR p.id_user IS NULL) AND o.status <> 'cancelled' AND ${dateConditionSql}
         GROUP BY p.id, p.name, p.price, p.image
         ORDER BY total_vendido DESC
         LIMIT 5
@@ -98,7 +98,7 @@ export class ventasController {
         FROM OrderItems oi
         JOIN Products p ON oi.product_id = p.id
         JOIN Orders o ON oi.order_id = o.id
-        WHERE p.id_user = ? AND ${chartConditionSql}
+        WHERE (p.id_user = ? OR p.id_user IS NULL) AND o.status <> 'cancelled' AND ${chartConditionSql}
         GROUP BY DATE_FORMAT(o.created_at, '${chartGroupBy}')
         ORDER BY punto_temporal ASC
       `;
@@ -126,25 +126,82 @@ export class ventasController {
   }
 
   async downloadExcelReport(req, res) {
-    const { id_vendedor } = req.params;
+    // Solo las ventas del vendedor autenticado
+    const id_vendedor = req.user.id;
     try {
+      const [porMes] = await pool.query(
+        `SELECT DATE_FORMAT(o.created_at, '%Y-%m') AS mes,
+                SUM(oi.quantity) AS unidades,
+                SUM(oi.quantity * oi.unit_price) AS ingresos
+         FROM OrderItems oi
+         JOIN Products p ON oi.product_id = p.id
+         JOIN Orders o ON oi.order_id = o.id
+         WHERE (p.id_user = ? OR p.id_user IS NULL) AND o.status <> 'cancelled'
+         GROUP BY mes ORDER BY mes ASC`,
+        [id_vendedor],
+      );
+      const [porProducto] = await pool.query(
+        `SELECT p.name AS producto, p.stock,
+                COALESCE(SUM(CASE WHEN o.status <> 'cancelled' THEN oi.quantity END), 0) AS unidades,
+                COALESCE(SUM(CASE WHEN o.status <> 'cancelled' THEN oi.quantity * oi.unit_price END), 0) AS ingresos
+         FROM Products p
+         LEFT JOIN OrderItems oi ON oi.product_id = p.id
+         LEFT JOIN Orders o ON oi.order_id = o.id
+         WHERE (p.id_user = ? OR p.id_user IS NULL)
+         GROUP BY p.id, p.name, p.stock
+         ORDER BY unidades DESC`,
+        [id_vendedor],
+      );
 
-      const Workbook = new exceljs.Workbook();
-      const Worksheet = Workbook.addWorksheet("Reporte de Ventas");
+      const workbook = new exceljs.Workbook();
+      const header = (ws) => {
+        ws.getRow(1).font = { bold: true };
+        ws.views = [{ state: "frozen", ySplit: 1 }];
+      };
 
-      // consultar ventas que se han hecho por mes 
-      const query = `SELECT DATE_FORMAT(o.created_at, '%Y-%m') AS mes, `;
+      const ws1 = workbook.addWorksheet("Ventas por mes");
+      ws1.columns = [
+        { header: "Mes", key: "mes", width: 14 },
+        { header: "Unidades vendidas", key: "unidades", width: 20 },
+        { header: "Ingresos (COP)", key: "ingresos", width: 20, style: { numFmt: "#,##0" } },
+      ];
+      porMes.forEach((r) =>
+        ws1.addRow({ mes: r.mes, unidades: Number(r.unidades), ingresos: Number(r.ingresos) }),
+      );
+      header(ws1);
 
-      res.status(501).json({
-        success: false,
-        message: "Funcionalidad de descarga de Excel no implementada aún",
-      });
+      const ws2 = workbook.addWorksheet("Ventas por producto");
+      ws2.columns = [
+        { header: "Producto", key: "producto", width: 40 },
+        { header: "Stock actual", key: "stock", width: 14 },
+        { header: "Unidades vendidas", key: "unidades", width: 20 },
+        { header: "Ingresos (COP)", key: "ingresos", width: 20, style: { numFmt: "#,##0" } },
+      ];
+      porProducto.forEach((r) =>
+        ws2.addRow({
+          producto: r.producto,
+          stock: Number(r.stock),
+          unidades: Number(r.unidades),
+          ingresos: Number(r.ingresos),
+        }),
+      );
+      header(ws2);
+
+      res.setHeader(
+        "Content-Type",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      );
+      res.setHeader("Content-Disposition", 'attachment; filename="reporte-ventas.xlsx"');
+      await workbook.xlsx.write(res);
+      res.end();
     } catch (error) {
       console.error("Error al generar el reporte Excel:", error);
-      res.status(500).json({
-        success: false,
-        message: "Error interno del servidor al generar el reporte Excel",
-      });
+      if (!res.headersSent) {
+        res.status(500).json({
+          success: false,
+          message: "Error interno del servidor al generar el reporte Excel",
+        });
+      }
     }
   }
 }

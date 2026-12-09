@@ -30,7 +30,6 @@ class UserController {
       }
 
       let code = Math.floor(100000 + Math.random() * 900000);
-      console.log(code);
       const unixSector = Math.floor(Date.now() / 1000);
       // Nunca guardar la contraseña en texto plano
       if (req.body.password) {
@@ -101,7 +100,6 @@ class UserController {
           .status(404)
           .json({ success: false, message: "Usuario no encontrado" });
       }
-      console.log(id);
       let info = JSON.parse(id.data);
 
       let date = Math.floor(Date.now() / 1000);
@@ -119,7 +117,6 @@ class UserController {
         return res.status(400).json({ message: "Usuario ya verificado" });
       }
       let response_code = info.code;
-      console.log(response_code);
 
       await User.updateOne(
         {
@@ -151,7 +148,6 @@ class UserController {
         },
       );
 
-      console.log(updateUser);
     } catch (error) {
       console.log(error);
     }

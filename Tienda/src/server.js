@@ -101,9 +101,6 @@ io.on("connection", (socket) => {
   socket.on("join_room", (userId) => {
     if (!isMine(userId)) return;
     socket.join(userId);
-    console.log(
-      `📍 User ${userId} joined personal room ${userId}. Socket ID: ${socket.id}`,
-    );
     global.socketUsers.set(socket.id, userId);
   });
 

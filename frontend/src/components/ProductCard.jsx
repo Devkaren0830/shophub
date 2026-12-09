@@ -4,9 +4,10 @@ import { getProductById } from "../common/api/auth";
 import { useState } from "react";
 import { ProductInfoAlert } from "./SuccessAlert";
 import { formatCOP } from "../common/formatCurrency";
+import ProductReviews from "./ProductReviews";
 
 // Sub-componente para reutilizar la estructura de la tarjeta
-const CardContent = ({ product, onAddToCart, isAlert = false }) => {
+const CardContent = ({ product, onAddToCart, isAlert = false, onReviewsChange }) => {
   // Helper: devuelve true si el stock es un número positivo válido
   const hasStock = (stock) => {
     const num = parseFloat(stock);
@@ -35,6 +36,10 @@ const CardContent = ({ product, onAddToCart, isAlert = false }) => {
 
   return (
     <div className={`product-card ${isAlert ? "in-alert" : ""}`}>
+      <div
+        className={isAlert ? "product-visual-section" : undefined}
+        style={isAlert ? undefined : { display: "contents" }}
+      >
       <div className="product-image-container" style={{ position: "relative" }}>
         <div
           className="product-slider-wrapper"
@@ -133,6 +138,19 @@ const CardContent = ({ product, onAddToCart, isAlert = false }) => {
         </div>
       </div>
 
+        {isAlert && (
+          <div className="product-extra">
+            {product.description && (
+              <div className="product-description">
+                <h4>Descripción</h4>
+                <p>{product.description}</p>
+              </div>
+            )}
+            <ProductReviews productId={product.id} onChange={onReviewsChange} />
+          </div>
+        )}
+      </div>
+
       <div className="product-card-info">
         <div className="product-card-header">
           <div className="product-main-details">
@@ -151,12 +169,24 @@ const CardContent = ({ product, onAddToCart, isAlert = false }) => {
         </div>
 
         <div className="product-rating">
-          <div className="stars-wrapper">
-            {"★".repeat(Math.floor(product.rating || 5))}
-          </div>
-          <span className="reviews-count">
-            ({product.reviews || 0} reviews)
-          </span>
+          {product.reviews > 0 ? (
+            <>
+              <div className="stars-wrapper">
+                {"★".repeat(Math.round(product.rating || 0))}
+              </div>
+              <span className="reviews-count">
+                {product.rating} ({product.reviews}{" "}
+                {product.reviews === 1 ? "reseña" : "reseñas"})
+              </span>
+            </>
+          ) : (
+            <span className="reviews-count">Sin reseñas</span>
+          )}
+          {product.sales > 0 && (
+            <span className="sales-count">
+              · {product.sales} {product.sales === 1 ? "vendido" : "vendidos"}
+            </span>
+          )}
         </div>
 
         <div className="product-price-row">
@@ -217,6 +247,7 @@ export default function ProductCard({ product, onAddToCart }) {
             product={productDetails}
             onAddToCart={onAddToCart}
             isAlert={true}
+            onReviewsChange={() => handleOpenDetails(product.id)}
           />
           <button
             className="alert-close-btn-corner"

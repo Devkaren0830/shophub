@@ -10,6 +10,8 @@ import { handleImageError } from "../common/imagePlaceholder";
 import { useAuth } from "../context/AuthContext";
 import Header from "./Header";
 import TrackingHistory from "./TrackingHistory";
+import ReviewModal from "./ReviewModal";
+import { getMyReviews } from "../common/api/reviews";
 import "../styles/myorders.css";
 import "../styles/store.css";
 import { formatCOP } from "../common/formatCurrency";
@@ -19,6 +21,15 @@ const STAGES = [
   { key: "confirmed", label: "Pago confirmado", icon: "✅" },
   { key: "shipped", label: "En camino", icon: "🚚" },
   { key: "delivered", label: "Entregado", icon: "📦" },
+];
+
+const STATUS_TABS = [
+  { key: "all", label: "Todas", icon: "📋" },
+  { key: "pending", label: "Por pagar", icon: "🧾" },
+  { key: "confirmed", label: "Preparando", icon: "✅" },
+  { key: "shipped", label: "En camino", icon: "🚚" },
+  { key: "delivered", label: "Entregadas", icon: "📦" },
+  { key: "cancelled", label: "Canceladas", icon: "✕" },
 ];
 
 const STATUS_INFO = {
@@ -75,12 +86,23 @@ export default function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [expandedOrder, setExpandedOrder] = useState(null);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [myReviews, setMyReviews] = useState({}); // product_id -> reseña
+  const [reviewing, setReviewing] = useState(null); // item que se está calificando
   const [searchParams, setSearchParams] = useSearchParams();
   const [notification, setNotification] = useState("");
   const { userData: user, logout: onLogout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const paymentStatus = searchParams.get("payment_status");
+
+  useEffect(() => {
+    getMyReviews()
+      .then((rows) =>
+        setMyReviews(Object.fromEntries(rows.map((r) => [r.product_id, r]))),
+      )
+      .catch((e) => console.error("Error cargando mis reseñas:", e));
+  }, []);
 
   useEffect(() => {
     if (paymentStatus) {
@@ -189,6 +211,13 @@ export default function MyOrders() {
     }
   };
 
+  const countByStatus = (key) =>
+    key === "all" ? orders.length : orders.filter((o) => o.status === key).length;
+  const visibleOrders =
+    statusFilter === "all"
+      ? orders
+      : orders.filter((o) => o.status === statusFilter);
+
   const getStatusColor = (status) => {
     const colors = {
       pending: "#FFA500",
@@ -258,8 +287,29 @@ export default function MyOrders() {
             <p>Cargando órdenes...</p>
           </div>
         ) : orders.length > 0 ? (
+          <>
+          <div className="status-tabs" role="tablist" aria-label="Filtrar pedidos por estado">
+            {STATUS_TABS.map((t) => (
+              <button
+                key={t.key}
+                role="tab"
+                aria-selected={statusFilter === t.key}
+                className={`status-tab${statusFilter === t.key ? " active" : ""}`}
+                onClick={() => setStatusFilter(t.key)}
+              >
+                <span aria-hidden="true">{t.icon}</span> {t.label}
+                <span className="status-tab-count">{countByStatus(t.key)}</span>
+              </button>
+            ))}
+          </div>
+          {visibleOrders.length === 0 && (
+            <div className="no-orders">
+              <p className="no-orders-icon">📭</p>
+              <p className="no-orders-text">No tienes pedidos en este estado</p>
+            </div>
+          )}
           <div className="orders-list">
-            {orders.map((order) => (
+            {visibleOrders.map((order) => (
               <div key={order.id} className="order-card">
                 <div className="order-header">
                   <div className="order-info">
@@ -287,6 +337,26 @@ export default function MyOrders() {
                     {order.tracking[0].note && <em>{order.tracking[0].note}</em>}
                   </div>
                 )}
+
+                {order.status === "delivered" &&
+                  order.items?.some((it) => !myReviews[it.product_id]) && (
+                    <div className="review-prompt">
+                      <div>
+                        <strong>⭐ ¡Tu pedido llegó! ¿Qué tal estuvo?</strong>
+                        <span>Tu opinión ayuda a otros compradores.</span>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setExpandedOrder(order.id);
+                          setReviewing(
+                            order.items.find((it) => !myReviews[it.product_id]),
+                          );
+                        }}
+                      >
+                        Calificar ahora
+                      </button>
+                    </div>
+                  )}
 
                 <button
                   className="expand-btn"
@@ -324,6 +394,26 @@ export default function MyOrders() {
                               <p className="item-price">
                                 {formatCOP(item.unit_price)}
                               </p>
+                              {order.status === "delivered" &&
+                                (myReviews[item.product_id] ? (
+                                  <div className="item-reviewed">
+                                    <span className="stars">
+                                      {"★".repeat(myReviews[item.product_id].rating)}
+                                      {"☆".repeat(5 - myReviews[item.product_id].rating)}
+                                    </span>
+                                    Tu reseña
+                                    <button onClick={() => setReviewing(item)}>
+                                      Editar
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <button
+                                    className="item-review-btn"
+                                    onClick={() => setReviewing(item)}
+                                  >
+                                    ⭐ Calificar producto
+                                  </button>
+                                ))}
                             </div>
                           </div>
                         ))}
@@ -374,6 +464,7 @@ export default function MyOrders() {
               </div>
             ))}
           </div>
+          </>
         ) : (
           <div className="no-orders">
             <p className="no-orders-icon">📦</p>
@@ -382,6 +473,20 @@ export default function MyOrders() {
           </div>
         )}
       </main>
+
+      {reviewing && (
+        <ReviewModal
+          item={reviewing}
+          existing={myReviews[reviewing.product_id]}
+          onClose={() => setReviewing(null)}
+          onSaved={(r) => {
+            setMyReviews((prev) => ({ ...prev, [r.product_id]: r }));
+            setReviewing(null);
+            setNotification("⭐ ¡Gracias por tu reseña!");
+            setTimeout(() => setNotification(""), 4000);
+          }}
+        />
+      )}
 
     </div>
   );

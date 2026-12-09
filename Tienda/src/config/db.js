@@ -29,7 +29,6 @@ class bd_consultas {
         Object.values(data),
       );
 
-      console.log("dato agregado correctamente");
       return result;
     } catch (error) {
       console.error(`Error al guardar en la tabla ${table}:`, error);
