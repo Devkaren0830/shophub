@@ -2,6 +2,20 @@
 
 Tienda con panel de vendedor, pago con tarjeta, chat en tiempo real y seguimiento de pedidos. Tema oscuro "Noche Premium" (negro + dorado) con modo claro.
 
+**Demo en vivo:** https://shophub-vert-three.vercel.app/ (la API está en un plan gratuito que se duerme; la primera carga puede tardar unos 30 s).
+
+## Capturas
+
+| Portada | Catálogo |
+|---|---|
+| ![Portada](docs/screenshots/01-portada.jpg) | ![Catálogo](docs/screenshots/02-catalogo.jpg) |
+| **Detalle de producto** | **Carrito** |
+| ![Producto](docs/screenshots/03-producto.jpg) | ![Carrito](docs/screenshots/04-carrito.jpg) |
+| **Checkout: entrega** | **Panel del vendedor** |
+| ![Entrega](docs/screenshots/05-entrega.jpg) | ![Panel](docs/screenshots/06-panel-vendedor.jpg) |
+| **Gestión de órdenes** | **Estadísticas** |
+| ![Órdenes](docs/screenshots/07-ordenes.jpg) | ![Estadísticas](docs/screenshots/08-estadisticas.jpg) |
+
 ## Qué incluye
 
 - **Catálogo y carrito** con búsqueda, categorías y reseñas.
